@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "RUUoAah61aQ=",
+  "success": true,
+  "projectFilePath": "/Users/sylwiagromysz/Desktop/Studies - 6sem/APBD/LinqConsoleLab.PL/LinqConsoleLab.PL.csproj",
+  "expectedPackageFiles": [
+    "/Users/sylwiagromysz/.nuget/packages/microsoft.netcore.app.ref/9.0.14/microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
+    "/Users/sylwiagromysz/.nuget/packages/microsoft.aspnetcore.app.ref/9.0.14/microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
+    "/Users/sylwiagromysz/.nuget/packages/microsoft.netcore.app.host.osx-arm64/9.0.14/microsoft.netcore.app.host.osx-arm64.9.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
