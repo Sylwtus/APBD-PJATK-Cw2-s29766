@@ -76,11 +76,17 @@ public sealed class ZadaniaLinq
 
         if (przedmiot != null)
         {
-            return $"{przedmiot.Nazwa} | start: {przedmiot.DataStartu:yyyy-MM-dd}";
+            return new List<string>
+            {
+                $"{przedmiot.Nazwa} | start: {przedmiot.DataStartu:yyyy-MM-dd}"
+            };
         }
         else
         {
-            return "Brak przedmiotów z kategorii Analytics";
+            return new List<string>
+            {
+                "Brak przedmiotów z kategorii Analytics"
+            };
         }
         throw Niezaimplementowano(nameof(Zadanie04_PierwszyPrzedmiotAnalityczny));
     }
@@ -99,6 +105,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
+        var czyIstnieje = DaneUczelni.Zapisy
+            .Any(z => z.CzyAktywny == false);
+
+        return new[]
+        {
+            czyIstnieje ? "Czy istnieje nieaktywne zapisanie: Tak" : "Czy istnieje nieaktywne zapisanie: Nie"
+        };
         throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
     }
 
@@ -114,6 +127,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie06_CzyWszyscyProwadzacyMajaKatedre()
     {
+        var wszyscyMajaKatedre = DaneUczelni.Prowadzacy
+            .All(p => !string.IsNullOrEmpty(p.Katedra));
+
+        return new[]
+        {
+            $"Czy wszyscy prowadzący mają katedrę: {wszyscyMajaKatedre}"
+        };
         throw Niezaimplementowano(nameof(Zadanie06_CzyWszyscyProwadzacyMajaKatedre));
     }
 
