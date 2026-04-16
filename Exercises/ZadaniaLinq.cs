@@ -434,6 +434,33 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
+        return DaneUczelni.Prowadzacy
+            .GroupJoin(
+                DaneUczelni.Przedmioty,
+                pr => pr.Id,
+                p => p.ProwadzacyId,
+                (pr, przedmioty) => new { pr, przedmioty }
+            )
+            .SelectMany(
+                x => x.przedmioty.DefaultIfEmpty(),
+                (x, p) => new { x.pr, p }
+            )
+            .GroupJoin(
+                DaneUczelni.Zapisy,
+                temp => temp.p != null ? temp.p.Id : 0,
+                z => z.PrzedmiotId,
+                (temp, zapisy) => new { temp.pr, zapisy }
+            )
+            .Select(x =>
+            {
+                var oceny = x.zapisy
+                    .Where(z => z.OcenaKoncowa != null)
+                    .Select(z => z.OcenaKoncowa.Value);
+
+                var srednia = oceny.Any() ? oceny.Average() : 0;
+
+                return $"{x.pr.Imie} {x.pr.Nazwisko} | średnia: {srednia:0.00}";
+            });
         throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
     }
 
@@ -452,6 +479,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow()
     {
+        var wynik =
+            from s in DaneUczelni.Studenci
+            join z in DaneUczelni.Zapisy on s.Id equals z.StudentId
+            where z.CzyAktywny
+            group z by s.Miasto into g
+            orderby g.Count() descending
+            select $"{g.Key} | {g.Count()}";
+
+        return wynik;
         throw Niezaimplementowano(nameof(Wyzwanie04_MiastaILiczbaAktywnychZapisow));
     }
 
